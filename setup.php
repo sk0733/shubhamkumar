@@ -1,0 +1,8 @@
+<?php require __DIR__.'/config.php';
+if (is_file(SETTINGS_FILE) && !empty(settings()['password_hash'])) { http_response_code(403); exit('Setup already completed. Delete setup.php from your hosting for security.'); }
+$error=''; if ($_SERVER['REQUEST_METHOD']==='POST') {
+  $u=trim($_POST['username']??''); $p=$_POST['password']??'';
+  if (strlen($u)<3 || strlen($p)<10) $error='Username must be 3+ characters and password at least 10 characters.';
+  else { save_settings(['username'=>$u,'password_hash'=>password_hash($p,PASSWORD_DEFAULT),'report_email'=>trim($_POST['email']??''),'created_at'=>date(DATE_ATOM)]); header('Location: admin.php?setup=done'); exit; }
+}
+?><!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chat setup</title><link rel="stylesheet" href="assets/style.css"></head><body class="admin-page"><main class="login-card setup-card"><h1>Set up your chat</h1><p>Create the administrator account.</p><?php if($error):?><p class="error"><?=htmlspecialchars($error)?></p><?php endif?><form method="post"><input name="username" placeholder="Admin username" required minlength="3"><input name="password" type="password" placeholder="Password (10+ characters)" required minlength="10"><input name="email" type="email" placeholder="Daily report email (optional)"><button class="primary">Save settings</button></form><p class="hint">After setup, delete <b>setup.php</b> from cPanel.</p></main></body></html>

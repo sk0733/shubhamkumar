@@ -1,0 +1,9 @@
+const cfg=window.CHAT_CONFIG;let chatId=null;
+const $=id=>document.getElementById(id);
+async function post(action,data={}){const fd=new FormData();Object.entries(data).forEach(([k,v])=>fd.append(k,v));const r=await fetch('api.php?action='+action,{method:'POST',headers:{'X-CSRF-Token':cfg.csrf},body:fd});return r.json();}
+function showChat(c){chatId=c.id;$('welcome').classList.add('hidden');$('chatArea').classList.remove('hidden');render(c);poll();}
+function render(c){$('messages').innerHTML='';(c.messages||[]).forEach(m=>{const d=document.createElement('div');d.className='bubble '+(m.sender==='customer'?'mine':'theirs');const p=document.createElement('div');p.textContent=m.text;const t=document.createElement('small');t.textContent=new Date(m.time).toLocaleString();d.append(p,t);$('messages').append(d);});$('messages').scrollTop=$('messages').scrollHeight;}
+$('startBtn').onclick=async()=>{const name=$('customerName').value.trim();if(!name)return alert('Please enter your name.');const r=await post('start',{name});if(r.ok)showChat(r.chat);else alert(r.error);};
+$('sendForm').onsubmit=async e=>{e.preventDefault();const msg=$('messageInput').value.trim();if(!msg)return;const r=await post('send',{chat_id:chatId,message:msg});if(r.ok){$('messageInput').value='';render(r.chat);}else alert(r.error);};
+async function poll(){if(!chatId)return;try{const r=await fetch('api.php?action=poll&chat_id='+chatId);const j=await r.json();if(j.ok)render(j.chat);}catch(e){}setTimeout(poll,cfg.poll);}
+(async()=>{const r=await fetch('api.php?action=status').then(x=>x.json());if(r.customer_chat_id){const c=await fetch('api.php?action=poll&chat_id='+r.customer_chat_id).then(x=>x.json());if(c.ok)showChat(c.chat);}})();
