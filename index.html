@@ -974,6 +974,29 @@ footer {
     transform:none;
   }
 }
+
+
+/* FLOATING WHATSAPP + LIVE SUPPORT */
+.support-float {
+  position:fixed; right:24px; bottom:24px; z-index:9999;
+  display:flex; flex-direction:column; align-items:flex-end; gap:12px;
+}
+.support-float a {
+  display:flex; align-items:center; gap:10px; padding:12px 17px;
+  border-radius:999px; color:#fff; font-size:12px; font-weight:700;
+  letter-spacing:.2px; box-shadow:0 8px 28px #0007;
+  border:1px solid #ffffff25; transition:transform .25s, box-shadow .25s;
+}
+.support-float a:hover { transform:translateY(-3px); box-shadow:0 12px 32px #0009; }
+.support-float .wa-link { background:#128c55; }
+.support-float .live-link { background:#171b2a; border-color:var(--cyan); }
+.support-float .support-icon { width:24px; height:24px; display:grid; place-items:center; flex:none; }
+.support-float svg { width:24px; height:24px; fill:currentColor; }
+@media(max-width:600px) {
+  .support-float { right:14px; bottom:14px; gap:9px; }
+  .support-float a { padding:11px 14px; font-size:11px; }
+}
+
 </style>
 </head>
 
@@ -1545,6 +1568,20 @@ document.getElementById("year").textContent =
 
 })();
 </script>
+
+
+
+<!-- Floating customer support buttons -->
+<div class="support-float" aria-label="Customer support">
+  <a class="wa-link" href="https://wa.me/919140887631?text=Hello%2C%20I%20need%20support" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+    <span class="support-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 .0C7.2 0 .1 7.1.1 15.9c0 2.8.7 5.5 2.1 7.9L0 32l8.4-2.2a15.8 15.8 0 0 0 7.6 1.9h.1C24.9 31.7 32 24.6 32 15.9 32 7.1 24.8 0 16 0zm0 28.9c-2.3 0-4.5-.6-6.5-1.8l-.5-.3-5 1.3 1.3-4.9-.3-.5a13 13 0 1 1 11 6.2zm7.1-9.7c-.4-.2-2.2-1.1-2.6-1.2-.3-.1-.6-.2-.8.2-.3.4-1 1.2-1.2 1.4-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.6.1-.2 0-.5 0-.7-.1-.2-.8-2-1.1-2.7-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.1s1.3 3.5 1.5 3.8c.2.2 2.6 4 6.3 5.6.9.4 1.6.6 2.1.7.9.3 1.7.2 2.3.1.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5z"/></svg></span>
+    WhatsApp Support
+  </a>
+  <a class="live-link" href="https://sk0733.github.io/shubhamkumar-chat/" target="_blank" rel="noopener noreferrer" aria-label="Open live support chat">
+    <span class="support-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-7l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm2 5v2h12V8H6zm0 4v2h8v-2H6z"/></svg></span>
+    Live Support Chat
+  </a>
+</div>
 
 </body>
 </html>
